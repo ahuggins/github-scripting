@@ -1,0 +1,10 @@
+[
+  {
+    "name": "alli-frontend-creativestudio",
+    "sshUrl": "git@github.com:AgencyPMG/alli-frontend-creativestudio.git"
+  },
+  {
+    "name": "alli-frontend-creativeinsights",
+    "sshUrl": "git@github.com:AgencyPMG/alli-frontend-creativeinsights.git"
+  }
+]

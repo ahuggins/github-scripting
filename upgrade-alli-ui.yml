@@ -1,0 +1,30 @@
+name: upgrade-alli-ui
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+on:
+  workflow_dispatch:
+    inputs:
+      codeshift-command:
+        description: 'Codeshift command to run'
+        required: true
+        default: all
+        type: string
+      codeshift-path:
+        description: 'Path to run codeshift on'
+        required: true
+        default: src/
+        type: string
+
+
+jobs:
+  upgrade-alli-ui:
+    if: github.event_name == 'workflow_dispatch'
+    uses: AgencyPMG/alli-frontend-workflows/.github/workflows/upgrade-alli-ui.yml@v3
+    secrets: inherit
+    with:
+      codeshift-command: ${{ inputs.codeshift-command }}
+      codeshift-path: ${{ inputs.codeshift-path }}
+    
